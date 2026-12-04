@@ -1,0 +1,88 @@
+Warning: Found unsupported expression 'D&!SE|SE&SI' in pin attribute of cell 'gf180mcu_fd_sc_mcu7t5v0__sdffq_1' - skipping.
+Warning: Found unsupported expression 'D&!SE|SE&SI' in pin attribute of cell 'gf180mcu_fd_sc_mcu7t5v0__sdffq_2' - skipping.
+Warning: Found unsupported expression 'D&!SE|SE&SI' in pin attribute of cell 'gf180mcu_fd_sc_mcu7t5v0__sdffq_4' - skipping.
+Warning: Found unsupported expression 'D&!SE|SE&SI' in pin attribute of cell 'gf180mcu_fd_sc_mcu7t5v0__sdffrnq_1' - skipping.
+Warning: Found unsupported expression 'D&!SE|SE&SI' in pin attribute of cell 'gf180mcu_fd_sc_mcu7t5v0__sdffrnq_2' - skipping.
+Warning: Found unsupported expression 'D&!SE|SE&SI' in pin attribute of cell 'gf180mcu_fd_sc_mcu7t5v0__sdffrnq_4' - skipping.
+Warning: Found unsupported expression 'D&!SE|SE&SI' in pin attribute of cell 'gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_1' - skipping.
+Warning: Found unsupported expression 'D&!SE|SE&SI' in pin attribute of cell 'gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_2' - skipping.
+Warning: Found unsupported expression 'D&!SE|SE&SI' in pin attribute of cell 'gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_4' - skipping.
+Warning: Found unsupported expression 'D&!SE|SE&SI' in pin attribute of cell 'gf180mcu_fd_sc_mcu7t5v0__sdffsnq_1' - skipping.
+Warning: Found unsupported expression 'D&!SE|SE&SI' in pin attribute of cell 'gf180mcu_fd_sc_mcu7t5v0__sdffsnq_2' - skipping.
+Warning: Found unsupported expression 'D&!SE|SE&SI' in pin attribute of cell 'gf180mcu_fd_sc_mcu7t5v0__sdffsnq_4' - skipping.
+rm -f results.xml
+mkdir -p sim_build/gl_yosys
+/usr/bin/iverilog -o sim_build/gl_yosys/sim.vvp -s tb -g2012 -I/home/claude/work/proj/test/../src -f sim_build/gl_yosys/cmds.f  /home/claude/work/proj/build/gl_yosys/udp.v /home/claude/work/proj/build/gl_yosys/cells.v /home/claude/work/proj/build/gl_yosys/gate_level_netlist.v /home/claude/work/proj/test/tb.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /usr/local/lib/python3.13/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/gl_yosys/sim.vvp -fst   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/local/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.13/dist-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at /usr/local/bin/python3.13
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796371942
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns WARNING  py.warnings                        /home/claude/work/proj/test/test.py:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/claude/work/proj/test/../src/project.v' mode='r' encoding='utf-8'>
+                                                          src = open(os.path.join(os.path.dirname(__file__), "..", "src", "project.v")).read()
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test.test_reset_and_id (1/12)
+                                                            Reset state is deterministic; all outputs driven; design ID readable.
+FST info: dumpfile tb.fst opened for output.
+   560.00ns INFO     cocotb.tb                          configuration N=8 MW=8 ACCW=24 LANES=1, modes [0, 1, 2]
+  6560.00ns INFO     cocotb.regression                  test.test_reset_and_id passed
+  6560.00ns INFO     cocotb.regression                  running test.test_equal_exponents (2/12)
+                                                            Equal exponents, widest legal mode, includes signed extrema 0x80/0x7F.
+154880.00ns INFO     cocotb.regression                  test.test_equal_exponents passed
+154880.00ns INFO     cocotb.regression                  running test.test_quantization_rounding (3/12)
+                                                            Mantissa quantization in every legal mode: RNE ties, saturation, extrema.
+330960.00ns INFO     cocotb.regression                  test.test_quantization_rounding passed
+330960.00ns INFO     cocotb.regression                  running test.test_unequal_exponents_accumulate (4/12)
+                                                            Accumulation across blocks with different exponents (alignment both ways).
+408640.00ns INFO     cocotb.regression                  test.test_unequal_exponents_accumulate passed
+408640.00ns INFO     cocotb.regression                  running test.test_zero_vectors (5/12)
+                                                            Zero operands give canonical zero (mantissa 0, exponent 0).
+448400.00ns INFO     cocotb.regression                  test.test_zero_vectors passed
+448400.00ns INFO     cocotb.regression                  running test.test_overflow_adaptive_vs_saturating (6/12)
+                                                            Repeated max-magnitude blocks overflow the accumulator: adapt raises the
+449000.01ns INFO     cocotb.tb                          accumulating 71 blocks of 129032
+628200.01ns INFO     cocotb.regression                  test.test_overflow_adaptive_vs_saturating passed
+628200.01ns INFO     cocotb.regression                  running test.test_underflow_renormalization (7/12)
+                                                            A small-exponent block after a large one loses LSBs (underflow event);
+672960.01ns INFO     cocotb.regression                  test.test_underflow_renormalization passed
+672960.01ns INFO     cocotb.regression                  running test.test_random_regression (8/12)
+                                                            >=100 randomized legal transactions with wide dynamic range, all modes,
+673560.01ns INFO     cocotb.tb                          random seed 621
+1878360.01ns INFO     cocotb.regression                  test.test_random_regression passed
+1878360.01ns INFO     cocotb.regression                  running test.test_malformed_commands (9/12)
+                                                            Illegal packets set the sticky error flag (uo_out[3]); CLEAR resets it;
+1912560.01ns INFO     cocotb.regression                  test.test_malformed_commands passed
+1912560.01ns INFO     cocotb.regression                  running test.test_bus_turnaround_and_walking_bits (10/12)
+                                                            uio_oe switches only after the turnaround interval, never while the host
+1913400.01ns INFO     cocotb.tb                          uio_oe asserted 6 cycles after READ selected
+2109200.01ns INFO     cocotb.regression                  test.test_bus_turnaround_and_walking_bits passed
+2109200.01ns INFO     cocotb.regression                  running test.test_reset_during_batch (11/12)
+                                                            rst_n asserted while a long alignment is running returns everything to
+2136040.01ns INFO     cocotb.regression                  test.test_reset_during_batch passed
+2136040.01ns INFO     cocotb.regression                  running test.test_busy_rejects_requests (12/12)
+                                                            LOAD/CFG arriving while busy are rejected with the error flag; READ is
+2151800.01ns INFO     cocotb.regression                  test.test_busy_rejects_requests passed
+2151800.01ns INFO     cocotb.regression                  ***************************************************************************************************
+                                                        ** TEST                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************
+                                                        ** test.test_reset_and_id                      PASS        6560.00           0.04     176928.58  **
+                                                        ** test.test_equal_exponents                   PASS      148320.00           0.35     422100.42  **
+                                                        ** test.test_quantization_rounding             PASS      176080.00           0.27     658005.68  **
+                                                        ** test.test_unequal_exponents_accumulate      PASS       77680.00           0.23     342256.19  **
+                                                        ** test.test_zero_vectors                      PASS       39760.00           0.06     697394.63  **
+                                                        ** test.test_overflow_adaptive_vs_saturating   PASS      179800.00           1.17     153243.21  **
+                                                        ** test.test_underflow_renormalization         PASS       44760.00           0.07     650395.97  **
+                                                        ** test.test_random_regression                 PASS     1205400.00           2.65     455353.09  **
+                                                        ** test.test_malformed_commands                PASS       34200.00           0.04     778664.41  **
+                                                        ** test.test_bus_turnaround_and_walking_bits   PASS      196640.00           0.30     659698.31  **
+                                                        ** test.test_reset_during_batch                PASS       26840.00           0.05     552109.61  **
+                                                        ** test.test_busy_rejects_requests             PASS       15760.00           0.03     467681.92  **
+                                                        ***************************************************************************************************
+                                                        ** TESTS=12 PASS=12 FAIL=0 SKIP=0                       2151800.01           5.26     409220.40  **
+                                                        ***************************************************************************************************
+done

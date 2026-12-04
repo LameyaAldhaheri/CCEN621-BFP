@@ -1,0 +1,29 @@
+rm -f results.xml
+mkdir -p sim_build/rtl
+/usr/bin/iverilog -o sim_build/rtl/sim.vvp -s tb -g2012 -I/home/claude/work/proj/test/../src -DBASELINE_FP8 -f sim_build/rtl/cmds.f  /home/claude/work/proj/test/../src/project.v /home/claude/work/proj/test/../src/bfp_dot_core.v /home/claude/work/proj/test/../src/int8_dot_core.v /home/claude/work/proj/test/../src/fp8_dot_core.v /home/claude/work/proj/test/tb.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_fp8 COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /usr/local/lib/python3.13/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/rtl/sim.vvp -fst   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/local/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.13/dist-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at /usr/local/bin/python3.13
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796372068
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns WARNING  py.warnings                        /home/claude/work/proj/test/test.py:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/claude/work/proj/test/../src/project.v' mode='r' encoding='utf-8'>
+                                                          src = open(os.path.join(os.path.dirname(__file__), "..", "src", "project.v")).read()
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_fp8.test_fp8_id_specials_random (1/2)
+FST info: dumpfile tb.fst opened for output.
+452640.00ns INFO     cocotb.regression                  test_fp8.test_fp8_id_specials_random passed
+452640.00ns INFO     cocotb.regression                  running test_fp8.test_fp8_accumulate_and_saturate (2/2)
+503800.00ns INFO     cocotb.regression                  test_fp8.test_fp8_accumulate_and_saturate passed
+503800.00ns INFO     cocotb.regression                  ***************************************************************************************************
+                                                        ** TEST                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************
+                                                        ** test_fp8.test_fp8_id_specials_random        PASS      452640.00           0.28    1632626.51  **
+                                                        ** test_fp8.test_fp8_accumulate_and_saturate   PASS       51160.00           0.03    1614939.31  **
+                                                        ***************************************************************************************************
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                          503800.00           0.31    1626503.19  **
+                                                        ***************************************************************************************************

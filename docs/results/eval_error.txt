@@ -1,0 +1,44 @@
+
+##### Tapeout configuration N=8, MW=8, ACCW=24, LANES=1 (1x2 tile)
+
+=== narrow: L=32 (4 blocks), 500 trials ===
+config                           median        p95   sat   ovf   unf  MAC/cyc
+INT8 fixed-point baseline      1.15e-02   1.69e-01     0     0     0     0.89
+FP8 E4M3 baseline              3.41e-02   5.00e-01     0     0     0     0.28
+BFP Q=8 adapt=1                8.92e-03   1.22e-01     0    19   180     0.50
+BFP Q=8 adapt=0                8.89e-03   1.22e-01     0     0   256     0.61
+BFP Q=6 adapt=1                3.80e-02   5.24e-01     0    20   184     0.48
+BFP Q=6 adapt=0                3.81e-02   5.24e-01     0     0   268     0.61
+BFP Q=4 adapt=1                1.45e-01   1.68e+00     0    15   197     0.45
+BFP Q=4 adapt=0                1.45e-01   1.68e+00     0     0   278     0.61
+
+=== wide (+-6 octaves): L=32 (4 blocks), 500 trials ===
+config                           median        p95   sat   ovf   unf  MAC/cyc
+INT8 fixed-point baseline      2.57e-02   1.00e+00     0     0     0     0.89
+FP8 E4M3 baseline              3.70e-02   3.89e-01     0     0     0     0.32
+BFP Q=8 adapt=1                8.62e-03   1.01e-01     0   171   438     0.36
+BFP Q=8 adapt=0                1.21e-02   8.87e-01   129     0   666     0.43
+BFP Q=6 adapt=1                3.48e-02   3.71e-01     0   102   367     0.35
+BFP Q=6 adapt=0                3.64e-02   6.21e-01    22     0   658     0.45
+BFP Q=4 adapt=1                1.39e-01   1.54e+00     0    85   356     0.33
+BFP Q=4 adapt=0                1.39e-01   1.54e+00     2     0   666     0.47
+
+=== very wide (+-10 octaves): L=32 (4 blocks), 500 trials ===
+config                           median        p95   sat   ovf   unf  MAC/cyc
+INT8 fixed-point baseline      4.55e-02   1.15e+00     0     0     0     0.89
+FP8 E4M3 baseline              3.58e-02   3.85e-01     0     0     0     0.35
+BFP Q=8 adapt=1                7.91e-03   9.18e-02     0   301   594     0.32
+BFP Q=8 adapt=0                2.47e-02   1.00e+00   329     0   711     0.38
+BFP Q=6 adapt=1                3.68e-02   4.04e-01     0   240   489     0.32
+BFP Q=6 adapt=0                6.42e-02   1.00e+00   200     0   703     0.38
+BFP Q=4 adapt=1                1.31e-01   1.53e+00     0   172   430     0.31
+BFP Q=4 adapt=0                1.67e-01   1.41e+00    98     0   697     0.39
+
+=== long accumulation beyond the accumulator range {'bfp': 98, 'int8': 98} ===
+BFP adapt=1      rel_err=1.898e-05 sat=0 ovf=1
+BFP adapt=0      rel_err=3.366e-01 sat=33 ovf=0
+INT8 baseline    rel_err=3.366e-01 sat=33 ovf=0
+FP8 baseline     rel_err=3.366e-01 sat=35 ovf=0
+
+I/O cost: 2*(N+1)+1 host strobes per block; 3 strobes to read a result
+wrote eval_error.png

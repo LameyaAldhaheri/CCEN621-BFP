@@ -1,49 +1,60 @@
 `default_nettype none
 `timescale 1ns / 1ps
 
-/* This testbench just instantiates the module and makes some convenient wires
-   that can be driven / tested by the cocotb test.py.
+/* Testbench wrapper for CCEN 621/785 Project 3 (BFP dot-product engine).
+   Models the host side of the bidirectional uio bus: the host drives
+   host_data only when host_drive = 1; the ASIC drives when uio_oe = 1.
+   Any cycle where both drive is latched into `contention` (checked by cocotb).
 */
 module tb ();
 
-  // Dump the signals to a FST file. You can view it with gtkwave or surfer.
   initial begin
     $dumpfile("tb.fst");
     $dumpvars(0, tb);
     #1;
   end
 
-  // Wire up the inputs and outputs:
   reg clk;
   reg rst_n;
   reg ena;
   reg [7:0] ui_in;
-  reg [7:0] uio_in;
+  reg [7:0] host_data;
+  reg       host_drive;
+  wire [7:0] uio_in;
   wire [7:0] uo_out;
   wire [7:0] uio_out;
   wire [7:0] uio_oe;
+  reg        contention;
+
 `ifdef GL_TEST
   wire VPWR = 1'b1;
   wire VGND = 1'b0;
 `endif
 
-  // Replace tt_um_example with your module name:
-  tt_um_example user_project (
+  // Pad-level resolution of the bidirectional bus (per bit)
+  genvar k;
+  generate
+    for (k = 0; k < 8; k = k + 1) begin : g_bus
+      assign uio_in[k] = uio_oe[k] ? uio_out[k] : (host_drive ? host_data[k] : 1'b0);
+    end
+  endgenerate
 
-      // Include power ports for the Gate Level test:
+  initial contention = 1'b0;
+  always @(posedge clk) if (host_drive && (|uio_oe)) contention <= 1'b1;
+
+  tt_um_lameyaaldhaheri_bfp user_project (
 `ifdef GL_TEST
       .VPWR(VPWR),
       .VGND(VGND),
 `endif
-
-      .ui_in  (ui_in),    // Dedicated inputs
-      .uo_out (uo_out),   // Dedicated outputs
-      .uio_in (uio_in),   // IOs: Input path
-      .uio_out(uio_out),  // IOs: Output path
-      .uio_oe (uio_oe),   // IOs: Enable path (active high: 0=input, 1=output)
-      .ena    (ena),      // enable - goes high when design is selected
-      .clk    (clk),      // clock
-      .rst_n  (rst_n)     // not reset
+      .ui_in  (ui_in),
+      .uo_out (uo_out),
+      .uio_in (uio_in),
+      .uio_out(uio_out),
+      .uio_oe (uio_oe),
+      .ena    (ena),
+      .clk    (clk),
+      .rst_n  (rst_n)
   );
 
 endmodule
