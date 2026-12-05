@@ -1,9 +1,7 @@
 # CCEN 621/785 Project 3: Block-Floating-Point Dot-Product Engine (GF180 Tiny Tapeout, 1×2, shuttle TTGF26e)
 
 Built on the official `ttgf-verilog-template`, gf180mcuD, LibreLane. The workflows use the
-template's `tt-gds-action@ttgf26c` tag; if the TTGF26e submission page asks for a newer tag
-(`ttgf26d` exists, `ttgf26e` did not yet on 4 Dec 2026), change the four `@ttgf26c` in
-`.github/workflows/` to it.
+template's `tt-gds-action@ttgf26c` tag.
 
 ```
 src/project.v         Tiny Tapeout top (pins, synchronizers, bus turnaround) + build knobs
